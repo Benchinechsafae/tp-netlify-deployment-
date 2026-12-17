@@ -1,4 +1,3 @@
-
 export default async (request) => {
 
   if (request.method !== "POST") {
@@ -25,9 +24,14 @@ export default async (request) => {
       );
     }
 
+    const horodatage = new Date().toLocaleTimeString("fr-FR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
     return new Response(
       JSON.stringify({
-        message: `Bonjour ${nom} ! Votre demande a été traitée par le serveur Cloud.`
+        message: `Bonjour ${nom} ! Votre demande a été traitée par le serveur Cloud à ${horodatage}.`
       }),
       {
         status: 200,
